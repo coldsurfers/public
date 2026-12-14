@@ -60,7 +60,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@coldsurfers/surf-ui": "workspace:*",
+    "@coldsurfers/surf-ui": "^0.47.1",
     "@types/hast": "^3.0.4",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

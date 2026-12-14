@@ -152,8 +152,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@coldsurfers/surf-ui':
-        specifier: workspace:*
-        version: link:../surf-ui
+        specifier: ^0.47.1
+        version: 0.47.1(c72362517868749bc7418d98dfb23060)
       '@types/hast':
         specifier: ^3.0.4
         version: 3.0.5
@@ -195,8 +195,8 @@ importers:
         version: 25.10.0
     devDependencies:
       '@coldsurfers/surf-ui':
-        specifier: workspace:*
-        version: link:../surf-ui
+        specifier: ^0.47.1
+        version: 0.47.1(c72362517868749bc7418d98dfb23060)
       '@types/node':
         specifier: ^22.10.0
         version: 22.20.1
@@ -255,8 +255,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@coldsurfers/surf-ui':
-        specifier: workspace:*
-        version: link:../surf-ui
+        specifier: ^0.47.1
+        version: 0.47.1(c72362517868749bc7418d98dfb23060)
       '@emotion/native':
         specifier: 11.11.0
         version: 11.11.0(@emotion/react@11.10.6(@types/react@19.2.18)(react@19.2.8))(react-native@0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8))(react@19.2.8)
@@ -322,73 +322,6 @@ importers:
         specifier: ^4.0.18
         version: 4.1.11(@types/node@24.13.3)(vite@7.3.6(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.0)(tsx@4.23.13)(yaml@2.9.0))
 
-  packages/surf-ui:
-    dependencies:
-      '@vanilla-extract/css':
-        specifier: ^1.21.2
-        version: 1.21.2(babel-plugin-macros@3.1.0)
-      '@vanilla-extract/recipes':
-        specifier: ^0.5.7
-        version: 0.5.7(@vanilla-extract/css@1.21.2(babel-plugin-macros@3.1.0))
-      '@vanilla-extract/sprinkles':
-        specifier: ^1.7.1
-        version: 1.7.1(@vanilla-extract/css@1.21.2(babel-plugin-macros@3.1.0))
-    devDependencies:
-      '@arethetypeswrong/cli':
-        specifier: ^0.18.5
-        version: 0.18.5
-      '@emotion/native':
-        specifier: 11.11.0
-        version: 11.11.0(@emotion/react@11.10.6(@types/react@19.2.18)(react@19.2.8))(react-native@0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8))(react@19.2.8)
-      '@emotion/react':
-        specifier: 11.10.6
-        version: 11.10.6(@types/react@19.2.18)(react@19.2.8)
-      '@shopify/flash-list':
-        specifier: 2.3.3
-        version: 2.3.3(@babel/runtime@7.29.7)(react-native@0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8))(react@19.2.8)
-      '@types/react':
-        specifier: 'catalog:'
-        version: 19.2.18
-      '@types/react-dom':
-        specifier: 'catalog:'
-        version: 19.2.4(@types/react@19.2.18)
-      '@vanilla-extract/vite-plugin':
-        specifier: ^5.1.1
-        version: 5.2.6(@types/node@24.13.3)(babel-plugin-macros@3.1.0)(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.0)(tsx@4.23.13)(vite@7.3.6(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.0)(tsx@4.23.13)(yaml@2.9.0))(yaml@2.9.0)
-      react:
-        specifier: 'catalog:'
-        version: 19.2.8
-      react-dom:
-        specifier: 'catalog:'
-        version: 19.2.8(react@19.2.8)
-      react-native:
-        specifier: 0.87.0
-        version: 0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8)
-      react-native-gesture-handler:
-        specifier: 3.2.1
-        version: 3.2.1(react-native@0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8))(react@19.2.8)
-      react-native-reanimated:
-        specifier: 4.6.0
-        version: 4.6.0(react-native-worklets@0.12.1(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(react-native@0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8))(react@19.2.8))(react-native@0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8))(react@19.2.8)
-      react-native-safe-area-context:
-        specifier: 5.9.1
-        version: 5.9.1(react-native@0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8))(react@19.2.8)
-      react-native-svg:
-        specifier: 15.15.5
-        version: 15.15.5(react-native@0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8))(react@19.2.8)
-      react-native-worklets:
-        specifier: 0.12.1
-        version: 0.12.1(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(react-native@0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8))(react@19.2.8)
-      typescript:
-        specifier: ~5.9.3
-        version: 5.9.3
-      vite:
-        specifier: ^7.1.14
-        version: 7.3.6(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.0)(tsx@4.23.13)(yaml@2.9.0)
-      vite-plugin-dts:
-        specifier: ^4.5.4
-        version: 4.5.4(@types/node@24.13.3)(rollup@4.62.4)(typescript@5.9.3)(vite@7.3.6(@types/node@24.13.3)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.0)(tsx@4.23.13)(yaml@2.9.0))
-
   packages/tailwind4-theme:
     dependencies:
       tailwindcss:
@@ -396,8 +329,8 @@ importers:
         version: 4.3.3
     devDependencies:
       '@coldsurfers/surf-ui':
-        specifier: workspace:*
-        version: link:../surf-ui
+        specifier: ^0.47.1
+        version: 0.47.1(c72362517868749bc7418d98dfb23060)
 
   packages/wbe-theme:
     dependencies:
@@ -987,6 +920,21 @@ packages:
 
   '@changesets/write@0.4.0':
     resolution: {integrity: sha512-CdTLvIOPiCNuH71pyDu3rA+Q0n65cmAbXnwWH84rKGiFumFzkmHNT8KHTMEchcxN+Kl8I54xGUhJ7l3E7X396Q==}
+
+  '@coldsurfers/surf-ui@0.47.1':
+    resolution: {integrity: sha512-lpWgyWsJDx6fh3hVtUlQVsqRDZNNSRZMcESQovxIsWG3Ox9lEc5kOkkjQML8KLxSrvdru/CS9qmu2nyb8HUVOg==, tarball: https://npm.pkg.github.com/download/@coldsurfers/surf-ui/0.47.1/98ac0787cd09f908205ded38632bc3674b527c88}
+    peerDependencies:
+      '@emotion/native': ^11
+      '@emotion/react': ^11
+      '@shopify/flash-list': '>=2'
+      react: ^19
+      react-dom: ^19
+      react-native: '>=0.81'
+      react-native-gesture-handler: '>=2.20'
+      react-native-reanimated: '>=4'
+      react-native-safe-area-context: '>=5'
+      react-native-svg: '>=15'
+      react-native-worklets: '>=0.12'
 
   '@colors/colors@1.5.0':
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
@@ -5564,6 +5512,25 @@ snapshots:
       fs-extra: 7.0.1
       human-id: 4.2.0
       prettier: 2.8.8
+
+  '@coldsurfers/surf-ui@0.47.1(c72362517868749bc7418d98dfb23060)':
+    dependencies:
+      '@emotion/native': 11.11.0(@emotion/react@11.10.6(@types/react@19.2.18)(react@19.2.8))(react-native@0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8))(react@19.2.8)
+      '@emotion/react': 11.10.6(@types/react@19.2.18)(react@19.2.8)
+      '@shopify/flash-list': 2.3.3(@babel/runtime@7.29.7)(react-native@0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8))(react@19.2.8)
+      '@vanilla-extract/css': 1.21.2(babel-plugin-macros@3.1.0)
+      '@vanilla-extract/recipes': 0.5.7(@vanilla-extract/css@1.21.2(babel-plugin-macros@3.1.0))
+      '@vanilla-extract/sprinkles': 1.7.1(@vanilla-extract/css@1.21.2(babel-plugin-macros@3.1.0))
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+      react-native: 0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8)
+      react-native-gesture-handler: 3.2.1(react-native@0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8))(react@19.2.8)
+      react-native-reanimated: 4.6.0(react-native-worklets@0.12.1(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(react-native@0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8))(react@19.2.8))(react-native@0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8))(react@19.2.8)
+      react-native-safe-area-context: 5.9.1(react-native@0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8))(react@19.2.8)
+      react-native-svg: 15.15.5(react-native@0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8))(react@19.2.8)
+      react-native-worklets: 0.12.1(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(react-native@0.87.0(@babel/core@7.29.7)(@react-native/metro-config@0.87.0(@babel/core@7.29.7))(@types/react@19.2.18)(react@19.2.8))(react@19.2.8)
+    transitivePeerDependencies:
+      - babel-plugin-macros
 
   '@colors/colors@1.5.0':
     optional: true
