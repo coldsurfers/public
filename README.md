@@ -1,11 +1,11 @@
 # coldsurfers/public
 
-COLDSURF 이 밖으로 내보내는 패키지들이 사는 곳. 아홉이다.
+COLDSURF 이 밖으로 내보내는 패키지들이 사는 곳. 여덟이다.
 
 전부 `@coldsurfers` 스코프로 **GitHub Packages** 에 발행된다. 루트만 `private` 이고,
 `packages/*` 는 소비처가 레지스트리에서 물어간다.
 
-> **범용 라이브러리가 아니다.** 공개하되 COLDSURF 서비스에 정합된 물건이다. 디자인 시스템은
+> **범용 라이브러리가 아니다.** 공개하되 COLDSURF 서비스에 정합된 물건이다. 테마는
 > 브랜드 값(accent · paper · cover 톤)이 기본값으로 딸려오고, 데이터 모델은 COLDSURF 의 와이어
 > 계약이다. 목표는 "누구나 쓸 수 있게 범용화" 가 아니라 "재활용 가능한 것을 잘 옮기는 것" 이다.
 
@@ -13,8 +13,7 @@ COLDSURF 이 밖으로 내보내는 패키지들이 사는 곳. 아홉이다.
 
 | 패키지 | 무엇 |
 | --- | --- |
-| [`surf-ui`](packages/surf-ui) | 토큰 값 · CSS 계약(vanilla-extract) · React primitives · 카드 · 네이티브 레인 |
-| [`tailwind4-theme`](packages/tailwind4-theme) | 같은 토큰을 Tailwind v4 `@theme` 레이어로 |
+| [`tailwind4-theme`](packages/tailwind4-theme) | `surf-ui` 토큰을 Tailwind v4 `@theme` 레이어로 |
 | [`markdown-renderer`](packages/markdown-renderer) | 마크다운 → 산문 표면(shiki 하이라이팅 · 미디어 임베드) |
 | [`data-models`](packages/data-models) | zod 스키마 · DTO — 서버 · 웹 · 네이티브 사이의 와이어 계약 |
 | [`api-sdk`](packages/api-sdk) | billets API 의 타입 세이프 SDK (`./client` · `./queries` · `./react`) |
@@ -23,9 +22,8 @@ COLDSURF 이 밖으로 내보내는 패키지들이 사는 곳. 아홉이다.
 | [`react-native-mf`](packages/react-native-mf) | RN 미니앱 프레임워크. 원격 미니앱을 굽고 · 올리고 · 호스트 JS 런타임에 얹는다 |
 | [`paper`](packages/paper) | 마크다운 → PDF CLI. 디자인 시스템 토큰으로 찍는다 (`paper`) |
 
-`design-system` 과 `markdown-renderer` 를 가른 축은 **무게**다. shiki 는 모듈 최상단
-부수효과라 번들러가 못 털고, DS 는 CSS 가 한 장이라 안 쓰는 소비자도 지불한다. 그래서 진입점째
-갈랐다 — import 안 하면 0 바이트.
+`surf-ui` 는 2026-12-14 이 레포에서 내렸다. 레지스트리의 0.47.1 까지는 그대로 받을 수 있고,
+`tailwind4-theme` · `markdown-renderer` · `paper` · `screens` 가 그걸 받는다.
 
 ## 쓰기
 
@@ -38,17 +36,8 @@ GitHub Packages 라서 스코프를 먼저 물려준다. 토큰은 `read:package
 ```
 
 ```bash
-pnpm add @coldsurfers/surf-ui
+pnpm add @coldsurfers/shared-utils
 ```
-
-```ts
-import { vars } from '@coldsurfers/surf-ui'
-import { spacing } from '@coldsurfers/surf-ui/tokens'
-import { Button } from '@coldsurfers/surf-ui/primitives'
-```
-
-`.css.ts` 는 이 레포에서 컴파일해 내보낸다. 소비자 쪽에 vanilla-extract 번들러 플러그인은
-**필요 없고, CSS 배선도 없다** — 진입점이 `styles.css` 를 직접 물고 온다.
 
 ## 개발
 

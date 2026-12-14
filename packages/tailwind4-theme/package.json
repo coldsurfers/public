@@ -37,6 +37,6 @@
     "tailwindcss": "^4"
   },
   "devDependencies": {
-    "@coldsurfers/surf-ui": "workspace:*"
+    "@coldsurfers/surf-ui": "^0.47.1"
   }
 }

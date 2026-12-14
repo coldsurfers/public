@@ -67,6 +67,8 @@ jobs:
           fi
 
       - run: pnpm install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: 스냅샷 버전 매기기
         env:
@@ -131,5 +133,5 @@ jobs:
               echo "| \`$ref\` | [prerelease]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$ref) |"
             done < "$RUNNER_TEMP/published.txt"
             echo ""
-            echo "설치: pnpm add @coldsurfers/surf-ui@$TAG"
+            echo "설치: pnpm add @coldsurfers/<패키지>@$TAG"
           } >> "$GITHUB_STEP_SUMMARY"

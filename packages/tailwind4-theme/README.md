@@ -32,7 +32,7 @@ Tailwind major 마다 `@theme` 규약이 갈린다. 이름에 major 를 박아 �
 
 `@theme` 매핑은 Tailwind 소비자에게만 의미가 있는데, DS 의 `exports` 에 한번 오르면 빼는 게
 major 다. 패키지를 가르면 안 쓰는 쪽은 설치를 안 해 0 바이트다.
-근거는 [`docs/p1-boundary.md`](../../docs/p1-boundary.md) 결정 4.
+근거는 [`docs/p1-boundary.md`](https://github.com/coldsurfers/public/blob/8837e1365823d67a8a572432688fcde1454b6b7e/docs/p1-boundary.md) 결정 4(문서는 surf-ui 와 함께 내렸다).
 
 ## 라이선스
 

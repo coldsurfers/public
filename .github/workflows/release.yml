@@ -31,6 +31,8 @@ jobs:
           scope: '@coldsurfers'
 
       - run: pnpm install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # changeset 이 쌓여 있으면 version PR 을 열고, 이미 version PR 이 머지됐으면 발행한다.
       - name: Create Release Pull Request or Publish

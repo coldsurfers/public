@@ -29,7 +29,6 @@ biome, pre-push 에서 biome ci + check:type · `lefthook.yml`), `pnpm test` 는
 | `package.json` 의 `exports` | 새 진입점이 `vite.config.ts` 의 `lib.entry` 에도 있는가 · `dist/` 에 실제로 떨어지는가 · `pnpm check:exports` 가 통과하는가 |
 | `.css.ts` | `@layer` 를 벗어나지 않았는가 — 컴포넌트 스타일은 `ds-components` |
 | peer/deps 이동 | 컴파일된 `dist/` 가 실제로 그걸 import 하는가 (VE 는 build-time 과 runtime 이 갈린다) |
-| `src/native/**` | 웹에 이미 있는 것을 옮기는가 · 절차는 [`docs/native-lane-porting.md`](docs/native-lane-porting.md) |
 
 ## 공개 패키지라서 다른 것
 
@@ -44,21 +43,17 @@ biome, pre-push 에서 biome ci + check:type · `lefthook.yml`), `pnpm test` 는
 - **JS 가 무거운 모듈은 배럴이 아니라 자기 진입점으로 연다.** `sprinkles` 가 그 자리다 —
   배럴에 넣으면 `vars` 한 줄 쓰는 소비처까지 38 kB 를 문다(`index.js` 3.2 → 41.2 kB 실측).
 - **버전은 changeset 으로만 올린다.** `package.json` 의 `version` 을 손으로 만지지 않는다.
-- **이미 발행 중이다 — `packages/*` 열둘 전부.** 하나도 빠짐없이 `publishConfig.registry` 로
+- **이미 발행 중이다 — `packages/*` 열하나 전부.** 하나도 빠짐없이 `publishConfig.registry` 로
   GitHub Packages 에 올라간다. `private: true` 는 루트에만 남아 있다.
 
   ```
-  api-sdk 4.3.0 · auth-client 0.4.0 · data-models 0.12.2 · design-system 0.20.0
-  markdown-renderer 0.2.0 · paper 0.3.0 · react-native-mf 0.2.0
+  api-sdk 4.3.0 · auth-client 0.4.0 · data-models 0.12.2 · markdown-renderer 0.2.0
+  paper 0.3.0 · react-native-mf 0.2.0
   screens 0.1.0 · shared-utils 0.3.0 · tailwind4-theme 0.1.0 · wbe-theme 0.2.0 · wbe-tokens 0.1.0
   ```
 
-  **이 문서 첫 문장이 걸리는 범위가 그 열둘이다.** 예전엔 둘만 적혀 있어서 나머지가 규약 밖처럼
+  **이 문서 첫 문장이 걸리는 범위가 그 열하나다.** 예전엔 둘만 적혀 있어서 나머지가 규약 밖처럼
   읽혔다 — `exports` 를 빼거나 경로를 바꾸면 **어느 패키지든** 그 순간 major 다.
-
-⚠️ **`primitives` 배럴에는 `'use client'` 가 없다.** 그래서 RSC 소비자는 서버 컴포넌트에서
-직접 import 할 수 없고, 경계를 자기가 그어야 한다. Vite 소비처에선 안 드러나던 축이다 — 열지
-말지는 아직 안 정했다.
 
 ## 무엇을 여기로 옮기는가
 
@@ -76,27 +71,11 @@ biome, pre-push 에서 biome ci + check:type · `lefthook.yml`), `pnpm test` 는
 소비처」가 아니라 **「소비처가 지금 그 코드를 손으로 쓰고 있는가」**다. 아무도 안 쓰는 기능(여러 미니앱 조율)은
 여전히 먼저 만들지 않는다. 결정은 [#85](https://github.com/coldsurfers/public/issues/85) 에 있다.
 
-**흡수에는 상한이 있다.** 시안 컨트롤 높이가 다섯 종이라 그대로 받으면 `Button.size` 가 7종이
-된다 — 그건 추상화가 아니라 목록이다. variant 를 늘리기 전에 *이 축이 이 컴포넌트의 것인가*를 묻는다.
+## 내린 패키지
 
-## 지금 어디까지 왔나 — `design-system` 한 패키지
-
-**아래 P0~P5 는 레포 전체가 아니라 `design-system` 의 단계다.** 나머지 열하나는 여기 항목이 없고
-각자 README 나 이슈를 든다(예: `react-native-mf` 는 자기 README 의 「지금 어디까지 왔나」).
-
-정본 로드맵은 사내 이슈 트래커에 있다.
-
-- [x] **P0 — 레포 뼈대.** 워크스페이스 · 빌드 · CI · 릴리스 레인
-- [x] **P1 — 경계 확정.** 브랜드 테마 ↔ 범용 축 분리선. `live-surface.ts` 의 warm-paper 헬퍼 귀속
-      → [`docs/p1-boundary.md`](docs/p1-boundary.md)
-- [x] **P2 — 병합.** `tokens` + `design-system` 을 한 패키지로. 이름 규칙 소비처 2곳 → 1곳
-- [ ] **P3 — primitives 흡수.** 상한 규칙을 먼저 적고, 그다음 컨트롤 편입
-- [x] **P4 — 공개 배포.** `private` 해제 · GitHub Packages 발행 · 사내 소비 경로 전환
-- [x] **P5 — 문서 사이트.** `apps/docs` (Fumadocs 정적 · Cloudflare). Foundations 4 + primitives 19.
-      2026-12-14 사이트(design.coldsurf.io)와 `apps/docs` · `design-system-mcp` 를 내렸다
-
-P3 의 컨트롤을 편입할지 판정하기 전에 `docs/p1-boundary.md` 를 읽는다 — 어느 축이 열리고
-무엇이 앱에 남는지가 거기서 정해졌고, 안 읽으면 코드로 임의 결정된다.
+- **`design-system`(→ `surf-ui`)** — 2026-12-14 내렸다. 정본이 사내 모노레포로 옮겨 갔다. 문서 사이트
+  (design.coldsurf.io) · `design-system-mcp` 도 같은 날 내렸다. 레지스트리의 0.47.1 까지는 남고,
+  `screens` · `markdown-renderer` · `paper` · `tailwind4-theme` 가 그걸 devDependency 로 받는다
 
 ## 커밋
 
