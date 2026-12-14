@@ -24,7 +24,6 @@
 5. **배럴과 진입점 둘 다 등록한다** — `native/index.ts` 에 export, `vite.config.ts` 의
    `lib.entry` 에 `'native-X'`, `package.json` 의 `exports` 에 `./native/X`.
    왜 셋인지는 아래 「소비」. 그리고 `pnpm changeset` 을 남긴다
-6. **`apps/docs/app/playground` 에서 눈으로 본다** (아래 「배선」)
 
 ## 무엇이 기계적이고 무엇이 판단인가
 
@@ -145,20 +144,6 @@ export interface ConcertCardProps extends ConcertCardBareProps {
 계약이 아니다. `ConcertCard` 의 `variant` 축이 `framed`·`bare`·`cover` 셋인데 native 는
 `bare` 만 구현한다 — 그래서 **타입은 올라가되 native 엔 `variant` prop 이 없다.**
 나머지 둘을 옮길 때 prop 을 열면 그때가 계약 확장이고, 순서는 그대로 **웹부터**다.
-
-## 배선 — `apps/docs` 에서 native 를 보는 법
-
-`apps/docs/next.config.mjs` 가 `react-native` → `react-native-web` 별칭을 건다. 그래서 RN 용으로
-쓴 컴포넌트를 **한 줄도 고치지 않고** 문서 사이트에서 그려볼 수 있다.
-
-- 배선 자체를 의심할 때 볼 판: [`/playground/rnw-probe`](../apps/docs/app/playground/rnw-probe)
-- 실제 화면 예: [`/playground/coldsurf-mobile`](../apps/docs/app/playground/coldsurf-mobile) —
-  폰 프레임(웹 `div`)만 빼면 전부 `react-native` 다. **billets-app 에 그대로 붙는 코드**이므로,
-  "RN 에서도 되겠지" 가 추측으로 남지 않는다
-- 아이콘만 `lucide-react`(웹 판)를 쓴다. 실제 RN 은 `lucide-react-native` — 이름·props 가 같아
-  import 한 줄이고, RNW 에선 web 판이 그대로 그려져 시안 판정엔 지장이 없다
-
-⚠️ 별칭은 `apps/docs`(private) 의 번들에만 걸린다. **발행물엔 영향이 없다.**
 
 ## 소비 — 배럴이냐 서브패스냐
 
